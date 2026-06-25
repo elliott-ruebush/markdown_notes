@@ -1,3 +1,11 @@
+TODO: some of the analogies feel a bit silly
+TODO: double check for especially unhelpful LLM-y bits
+TODO: define the purpose of this doc and any necessary terms (e.g. smell)
+TODO: PR review guidelines
+TODO: when to use classes vs. free functions (storing state/instance vars)
+OVERALL GOAL: make this something we can keep in the repo?
+
+
 # Software Architecture for Scientific Modeling: A Practical Crash Course
 
 ## Core Mental Model
@@ -100,7 +108,8 @@ Scientists often think of testing as a software engineering activity, but it is 
 
 ## 4. Dependency Injection / Explicit Dependencies
 
-**Idea:** Don't hide dependencies. Pass them in.
+**Idea:** Don't hide dependencies (the variables a function/class needs). Pass them in explicitly.
+This makes it easier to test code and more clear where an input comes from.
 
 Bad:
 
@@ -158,6 +167,7 @@ Pure functions are one of the biggest contributors to reproducibility.
 **Idea:** Change model settings without editing source code.
 
 ```toml
+[model_settings]
 resolution = 30
 max_distance = 10000
 ```
@@ -241,7 +251,7 @@ Document:
 * Coordinate systems
 * Valid ranges
 
-Scientific code is often read far more than it is written.
+Code is written once, then it's read many times.
 
 ---
 
